@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Text Expander: Snippets &amp; Keys — Safari Macros &amp; Auto Templates</title>
+  <meta name="description" content="Type ;email, /sig, or :date in Safari and watch snippets expand instantly with live date, clipboard, and cursor variables — 100% on-device for Mac, iPhone, and iPad." />
+  <link rel="canonical" href="https://geometry-dash-4all.github.io/text-expander-site/" />
+  <meta property="og:title" content="Text Expander: Snippets &amp; Keys — Safari Macros" />
+  <meta property="og:description" content="Expand abbreviations instantly inside Safari with {date}, {time}, {clipboard}, and {{cursor}} variables, Backspace undo, and Quick-Picker. Zero subscriptions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geometry-dash-4all.github.io/text-expander-site/" />
+  <meta property="og:image" content="https://geometry-dash-4all.github.io/text-expander-site/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Text Expander: Snippets &amp; Keys for Safari" />
+  <meta name="twitter:image" content="https://geometry-dash-4all.github.io/text-expander-site/og-image.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Text Expander: Snippets & Keys",
+    "operatingSystem": "macOS, iOS, iPadOS",
+    "applicationCategory": "ProductivityApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "4.99",
+      "priceCurrency": "USD"
+    },
+    "url": "https://geometry-dash-4all.github.io/text-expander-site/",
+    "image": "https://geometry-dash-4all.github.io/text-expander-site/og-image.png",
+    "description": "100% on-device Safari Web Extension and native Companion App for macro expansion, live dynamic date/clipboard/cursor variables, Backspace instant undo, and inline Quick-Picker."
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="index.html">
+        <img src="icon.png" alt="Text Expander icon" />
+        <span>Text Expander</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#expander-demo">Live Sandbox</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Safari Web Extension • Mac, iPhone &amp; iPad</div>
+      <h1>Type Short Keys. Expand Full Templates Inside Safari.</h1>
+      <p class="lead">
+        Type <code>;email</code>, <code>/addr</code>, <code>;sig</code>, or <code>:date</code> in any Safari form, webmail, or rich editor and watch macros expand instantly with live date, clipboard, and <code>{{cursor}}</code> placement — 100% on-device with zero subscriptions.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="support.html#install">Set Up in Safari</a>
+        <a class="btn secondary" href="#expander-demo">Try Live Expander Sandbox</a>
+      </div>
+      <div class="trust-bar">
+        <span>✓ 100% On-Device Processing</span>
+        <span>✓ Data Not Collected</span>
+        <span>✓ One-Time Lifetime Purchase</span>
+        <span>✓ Ignores Password Fields</span>
+      </div>
+    </section>
+
+    <!-- Real App & Extension Screenshots Showcase -->
+    <section style="margin:24px 0 42px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
+      <figure class="card" style="margin:0;padding:14px;">
+        <img src="assets/preview-1.jpg" alt="Text Expander Safari Extension Live Expansion &amp; Quick-Picker" style="width:100%;height:auto;border-radius:12px;display:block;" loading="lazy" />
+        <figcaption style="margin-top:10px;font-size:13.5px;font-weight:650;color:var(--muted);">Safari Extension: Instant Macro Expansion, Words Saved &amp; Quick-Picker</figcaption>
+      </figure>
+      <figure class="card" style="margin:0;padding:14px;">
+        <img src="assets/preview-2.jpg" alt="Text Expander Create Snippet &amp; Dynamic Variable Tokens" style="width:100%;height:auto;border-radius:12px;display:block;" loading="lazy" />
+        <figcaption style="margin-top:10px;font-size:13.5px;font-weight:650;color:var(--muted);">Dynamic Variables ({date}, {time}, {clipboard}, {{cursor}}) &amp; Conflict Guard</figcaption>
+      </figure>
+      <figure class="card" style="margin:0;padding:14px;">
+        <img src="assets/preview-3.jpg" alt="Text Expander Native 3-Layer Depth Companion Studio on iPhone and iPad" style="width:100%;height:auto;border-radius:12px;display:block;" loading="lazy" />
+        <figcaption style="margin-top:10px;font-size:13.5px;font-weight:650;color:var(--muted);">Native Companion Snippet Studio Included for Mac, iPhone &amp; iPad</figcaption>
+      </figure>
+    </section>
+
+    <!-- Interactive Live Abbreviation & Dynamic Variable Expander Typing Box -->
+    <section id="expander-demo" class="tool-box">
+      <div class="tool-head">
+        <div>
+          <h2>Interactive Live Macro &amp; Variable Expander</h2>
+          <p style="margin:0;color:var(--muted);">Type any trigger below (or tap a chip) to expand live with <code>{date}</code>, <code>{iso_date}</code>, <code>{time}</code>, <code>{day}</code>, and <code>{{cursor}}</code> placement. Press <strong>Backspace</strong> right after to undo!</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn secondary sm" id="demoUndoBtn" disabled>Undo Last</button>
+          <button type="button" class="btn secondary sm" id="demoClearBtn">Reset Box</button>
+        </div>
+      </div>
+
+      <div class="trigger-bar" id="demoTriggerBar">
+        <button type="button" class="trig-pill" data-trig=";sig">;sig</button>
+        <button type="button" class="trig-pill" data-trig=";meet">;meet</button>
+        <button type="button" class="trig-pill" data-trig=";standup">;standup</button>
+        <button type="button" class="trig-pill" data-trig="/addr">/addr</button>
+        <button type="button" class="trig-pill" data-trig=";email">;email</button>
+        <button type="button" class="trig-pill" data-trig=":date">:date</button>
+        <button type="button" class="trig-pill" data-trig=";fix">;fix</button>
+        <button type="button" class="trig-pill" data-trig=";bug">;bug</button>
+      </div>
+
+      <textarea
+        id="demoTypingBox"
+        class="tool-textarea"
+        aria-label="Live Abbreviation Expander Typing Box"
+        placeholder="Click here and type ;sig, ;meet, ;standup, or /addr…"
+      >Try typing ;sig or ;meet here: </textarea>
+
+      <div class="tool-controls">
+        <div style="display:flex;gap:14px;align-items:center;font-size:13px;font-weight:650;color:var(--muted);">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="demoDelimiterMode" />
+            <span>Expand on Space / Tab only</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="demoUndoBackspace" checked />
+            <span>Backspace Instant Undo</span>
+          </label>
+        </div>
+        <span id="demoMetricBadge" style="font-size:13px;font-weight:750;color:var(--accent);">0 expansions • 0 words saved</span>
+      </div>
+
+      <div class="tool-out" id="demoStatus">
+        <span>Ready — type any trigger above to see instant expansion and <code>{{cursor}}</code> caret placement.</span>
+        <span id="demoCaretPos" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);">Caret: 30</span>
+      </div>
+    </section>
+
+    <div id="features" class="section-head">
+      <h2>Built for Speed Across Every Safari Editor</h2>
+      <p>From Gmail and Notion to Slack Web and support portals — expand repetitive typing effortlessly on Mac, iPhone, and iPad.</p>
+    </div>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Instant or Delimiter Mode</h3>
+        <p>Trigger expansions immediately upon finishing an abbreviation or wait for Space, Tab, or Enter — with smart capitalization preservation.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🗓️</div>
+        <h3>Live Dynamic Variables</h3>
+        <p>Inject <code>{date}</code>, <code>{iso_date}</code>, <code>{time}</code>, <code>{day}</code>, <code>{domain}</code>, <code>{title}</code>, <code>{clipboard}</code>, and auto-position your caret with <code>{{cursor}}</code>.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">↩️</div>
+        <h3>Backspace Instant Undo</h3>
+        <p>Expanded by mistake? Tap Backspace or Ctrl+Z right after an expansion to revert smoothly back to your typed trigger.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🔍</div>
+        <h3>Shadow DOM Quick-Picker</h3>
+        <p>Type <code>;?</code> or press <code>Option + Shift + E</code> in any Safari input to pop open a floating searchable snippet menu right near your cursor.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Password &amp; Site Safety</h3>
+        <p>Password, hidden, and OTP fields are automatically ignored. Exclude banking or sensitive domains with one tap.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📦</div>
+        <h3>Native Snippet Studio</h3>
+        <p>Includes the universal macOS, iOS, and iPadOS Companion App with an offline sandbox, conflict detector, and JSON/CSV export &amp; import.</p>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <section class="faq-grid">
+      <div class="card">
+        <h3>Does Text Expander log my keystrokes?</h3>
+        <p>Never. All trigger matching runs strictly in memory inside your active Safari tab and is never recorded, stored as keystrokes, or sent to any server.</p>
+      </div>
+      <div class="card">
+        <h3>Does it work in rich web editors?</h3>
+        <p>Yes. Text Expander supports standard <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, and <code>[contenteditable]</code> editors and dispatches native input events for modern web apps.</p>
+      </div>
+      <div class="card">
+        <h3>Is there a monthly subscription?</h3>
+        <p>No subscriptions. One-time Universal Purchase covers Mac, iPhone, and iPad with both the Safari Extension and native Companion App.</p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div>
+        <a href="index.html">Home</a>
+        <a href="#expander-demo">Live Sandbox</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div>© 2026 Text Expander: Snippets &amp; Keys.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const SNIPPETS = [
+        { trigger: ';sig', template: 'Best regards,\nAlex Rivera\nProduct Lead · {date}' },
+        { trigger: ';meet', template: 'Hi {{cursor}},\n\nLet us connect on {day} ({date}) at {time}. Does that slot work for you?\n\nBest,\nAlex' },
+        { trigger: ';standup', template: 'Daily Standup — {iso_date}\n• Yesterday: {{cursor}}\n• Today: \n• Blockers: None' },
+        { trigger: '/addr', template: '742 Evergreen Terrace, Suite 4B\nSan Francisco, CA 94107' },
+        { trigger: ';email', template: 'alex.rivera@meadowcraft.io' },
+        { trigger: ':date', template: '{iso_date}' },
+        { trigger: ';fix', template: 'Thanks for flagging this on {domain}!\n\nWe investigated and {{cursor}}. Please refresh and let us know if anything still looks off.\n\n— Support ({date})' },
+        { trigger: ';bug', template: '### Bug Report ({iso_date} {time})\n- Site: {domain}\n- Repro Steps:\n  1. {{cursor}}\n- Expected:\n- Actual:' }
+      ];
+
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const box = document.getElementById('demoTypingBox');
+      const statusEl = document.getElementById('demoStatus').firstElementChild;
+      const caretEl = document.getElementById('demoCaretPos');
+      const metricEl = document.getElementById('demoMetricBadge');
+      const delimChk = document.getElementById('demoDelimiterMode');
+      const undoChk = document.getElementById('demoUndoBackspace');
+      const undoBtn = document.getElementById('demoUndoBtn');
+      const clearBtn = document.getElementById('demoClearBtn');
+
+      let expansions = 0;
+      let wordsSaved = 0;
+      let lastUndo = null;
+
+      function resolveTokens(tmpl) {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        const shortDate = MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+        const h24 = d.getHours();
+        const time = (h24 % 12 || 12) + ':' + pad(d.getMinutes()) + ' ' + (h24 >= 12 ? 'PM' : 'AM');
+        const day = DAYS[d.getDay()];
+
+        let out = tmpl
+          .replace(/\{date\}/gi, shortDate)
+          .replace(/\{iso_date\}/gi, iso)
+          .replace(/\{time\}/gi, time)
+          .replace(/\{day\}/gi, day)
+          .replace(/\{domain\}/gi, window.location.hostname || 'text-expander.local');
+
+        const marker = '{{cursor}}';
+        const cIdx = out.indexOf(marker);
+        if (cIdx !== -1) {
+          out = out.replace(marker, '');
+          return { text: out, cursorOffset: cIdx, hasCursor: true };
+        }
+        return { text: out, cursorOffset: out.length, hasCursor: false };
+      }
+
+      function updateCaretLabel() {
+        caretEl.textContent = 'Caret: ' + (box.selectionStart || 0);
+      }
+
+      function tryExpandBox() {
+        const caret = box.selectionStart || 0;
+        const val = box.value;
+        let before = val.slice(0, caret);
+        let delim = '';
+        if (delimChk.checked) {
+          const last = before.slice(-1);
+          if (![' ', '\t', '\n', '.', ',', '!', '?'].includes(last)) return false;
+          delim = last;
+          before = before.slice(0, -1);
+        }
+
+        for (const snip of SNIPPETS) {
+          if (before.toLowerCase().endsWith(snip.trigger.toLowerCase())) {
+            const start = before.length - snip.trigger.length;
+            const prev = start > 0 ? before[start - 1] : '';
+            if (prev && !/[\s(\[{"'<>,]/.test(prev)) continue;
+
+            const resolved = resolveTokens(snip.template);
+            const insert = resolved.text + delim;
+            const nextVal = val.slice(0, start) + insert + val.slice(caret);
+            const nextCaret = start + (resolved.hasCursor ? resolved.cursorOffset : insert.length);
+
+            lastUndo = {
+              start: start,
+              expanded: insert,
+              trigger: before.slice(start) + delim
+            };
+            undoBtn.disabled = false;
+
+            box.value = nextVal;
+            box.setSelectionRange(nextCaret, nextCaret);
+
+            expansions += 1;
+            wordsSaved += Math.max(1, resolved.text.trim().split(/\s+/).length);
+            metricEl.textContent = expansions + ' expansions • ' + wordsSaved + ' words saved';
+            statusEl.textContent = 'Expanded "' + snip.trigger + '"' + (resolved.hasCursor ? ' — caret placed at {{cursor}}' : '');
+            updateCaretLabel();
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function doUndo() {
+        if (!lastUndo) return false;
+        const val = box.value;
+        if (val.slice(lastUndo.start, lastUndo.start + lastUndo.expanded.length) !== lastUndo.expanded) {
+          lastUndo = null;
+          undoBtn.disabled = true;
+          return false;
+        }
+        const restored = val.slice(0, lastUndo.start) + lastUndo.trigger + val.slice(lastUndo.start + lastUndo.expanded.length);
+        const caret = lastUndo.start + lastUndo.trigger.length;
+        box.value = restored;
+        box.setSelectionRange(caret, caret);
+        statusEl.textContent = 'Reverted expansion back to "' + lastUndo.trigger.trim() + '"';
+        lastUndo = null;
+        undoBtn.disabled = true;
+        updateCaretLabel();
+        return true;
+      }
+
+      box.addEventListener('input', function () {
+        if (!tryExpandBox()) updateCaretLabel();
+      });
+
+      box.addEventListener('keydown', function (e) {
+        if (lastUndo && ((e.key === 'Backspace' && undoChk.checked) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'))) {
+          if (doUndo()) e.preventDefault();
+        }
+      });
+
+      box.addEventListener('click', updateCaretLabel);
+      box.addEventListener('keyup', updateCaretLabel);
+
+      document.querySelectorAll('#demoTriggerBar .trig-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const trig = btn.getAttribute('data-trig');
+          const cur = box.value;
+          const prefix = cur && !cur.endsWith(' ') && !cur.endsWith('\n') ? ' ' : '';
+          box.value = cur + prefix + trig + (delimChk.checked ? ' ' : '');
+          box.focus();
+          box.setSelectionRange(box.value.length, box.value.length);
+          tryExpandBox();
+        });
+      });
+
+      undoBtn.addEventListener('click', doUndo);
+      clearBtn.addEventListener('click', function () {
+        box.value = '';
+        lastUndo = null;
+        undoBtn.disabled = true;
+        statusEl.textContent = 'Sandbox cleared — type ;sig, ;meet, or /addr.';
+        updateCaretLabel();
+        box.focus();
+      });
+
+      updateCaretLabel();
+    })();
+  </script>
+</body>
+</html>
